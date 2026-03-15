@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-body antialiased bg-[#F7F9FF] dark:bg-[#080A12] text-ink-700 dark:text-ink-200 transition-colors duration-300;
+  }
+  ::selection { @apply bg-azure-100 dark:bg-azure-600/30 text-azure-700 dark:text-azure-200; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(#2D6FFF,#7C4DFF); border-radius:4px; }
+}
+
+@layer components {
+  .wrap { @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-14; }
+
+  .glass {
+    @apply bg-white/70 dark:bg-white/[0.04] backdrop-blur-xl
+           border border-white/90 dark:border-white/[0.08]
+           shadow-lg shadow-black/[0.05] dark:shadow-black/40 rounded-2xl;
+  }
+  .glass-sm {
+    @apply bg-white/60 dark:bg-white/[0.03] backdrop-blur-md
+           border border-white/80 dark:border-white/[0.06]
+           shadow-md shadow-black/[0.04] dark:shadow-black/30 rounded-xl;
+  }
+
+  .grad-text {
+    @apply bg-gradient-to-r from-azure-600 via-violet-600 to-azure-400 bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2.5 px-6 py-3 rounded-xl
+           bg-gradient-to-r from-azure-600 to-violet-600
+           text-white font-semibold text-sm font-body
+           shadow-lg shadow-azure-600/25
+           hover:shadow-xl hover:shadow-azure-600/35
+           hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2.5 px-6 py-3 rounded-xl
+           border-2 border-azure-600/25 dark:border-azure-400/20
+           text-azure-600 dark:text-azure-400
+           font-semibold text-sm font-body
+           hover:border-azure-600/50 hover:bg-azure-50 dark:hover:bg-azure-600/10
+           hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+           text-xs font-medium font-body tracking-wide;
+  }
+  .section-eyebrow {
+    @apply flex items-center gap-3 mb-5;
+  }
+  .eyebrow-line {
+    @apply h-px w-10 bg-gradient-to-r from-azure-600 to-violet-600;
+  }
+  .eyebrow-text {
+    @apply text-xs font-semibold font-body uppercase tracking-[0.12em] text-azure-600 dark:text-azure-400;
+  }
+  .heading-xl {
+    @apply font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl
+           text-ink-900 dark:text-white leading-[1.04] tracking-[-0.02em];
+  }
+  .heading-lg {
+    @apply font-display font-bold text-4xl sm:text-5xl
+           text-ink-900 dark:text-white leading-[1.1] tracking-[-0.015em];
+  }
+  .body-lg {
+    @apply font-body text-lg text-ink-500 dark:text-ink-300 leading-relaxed;
+  }
+  .body-sm {
+    @apply font-body text-sm text-ink-500 dark:text-ink-400 leading-relaxed;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl font-body text-sm
+           bg-white dark:bg-white/[0.05]
+           border border-ink-200/70 dark:border-white/[0.08]
+           text-ink-800 dark:text-ink-100
+           placeholder:text-ink-400 dark:placeholder:text-ink-500
+           outline-none
+           focus:border-azure-400 dark:focus:border-azure-500
+           focus:ring-2 focus:ring-azure-400/20 dark:focus:ring-azure-500/20
+           transition-all duration-150;
+  }
+  .input-field.error {
+    @apply border-red-400 dark:border-red-500/70 focus:ring-red-400/20;
+  }
+}
+
+@layer utilities {
+  .bg-dots {
+    background-image: radial-gradient(circle, rgba(45,111,255,0.09) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .dark .bg-dots {
+    background-image: radial-gradient(circle, rgba(45,111,255,0.12) 1px, transparent 1px);
+  }
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(rgba(45,111,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,111,255,0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .dark .bg-grid-subtle {
+    background-image:
+      linear-gradient(rgba(45,111,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,111,255,0.07) 1px, transparent 1px);
+  }
+}
